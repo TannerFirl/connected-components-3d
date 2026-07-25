@@ -504,10 +504,10 @@ extract_runs(T* labels, const size_t voxels) {
 template <typename T>
 void set_run_voxels(
 	const T val,
-	const std::vector<std::pair<size_t, size_t>> runs,
+	const std::vector<std::pair<size_t, size_t>> &runs,
 	T* labels, const size_t voxels
 ) {
-	for (std::pair<size_t, size_t> run : runs) {
+	for (const std::pair<size_t, size_t> &run : runs) {
 		if (
 			run.first < 0 || run.second > voxels 
 			|| run.second < 0 || run.second > voxels
